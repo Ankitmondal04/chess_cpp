@@ -1,6 +1,6 @@
 # Chess - Command Line Edition
 
-A fully featured two-player chess game built entirely in C++ for the terminal. No external libraries, no GUIs, no emojis — just pure CLI chess with complete rule enforcement.
+A fully featured two-player chess game built entirely in C++ for the terminal.
 
 ---
 
