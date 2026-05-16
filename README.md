@@ -1,6 +1,6 @@
-# Chess - Command Line Edition
+# Chess_CPP: High-Performance Command Line Chess Engine
 
-A fully featured two-player chess game built entirely in C++ for the terminal.
+A lightweight, high-performance Command Line Interface (CLI) chess engine and game written in modern C++. Designed for speed, portability, and a pure terminal-based experience.
 
 ---
 
@@ -9,38 +9,30 @@ A fully featured two-player chess game built entirely in C++ for the terminal.
 - [Features](#features)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
-  - [Compilation](#compilation)
-  - [Running the Game](#running-the-game)
+  - [Building](#building)
+  - [Running](#running)
 - [How to Play](#how-to-play)
   - [Input Format](#input-format)
-  - [Board Layout](#board-layout)
-  - [Example Moves](#example-moves)
-- [Game Rules Implemented](#game-rules-implemented)
-- [Display Components](#display-components)
-  - [Board](#board)
-  - [Piece Status (Side by Side)](#piece-status-side-by-side)
-  - [Move History (Side by Side)](#move-history-side-by-side)
+  - [Board Layout & Example Moves](#board-layout--example-moves)
+- [Implemented Rules](#implemented-rules)
+- [Display & Interface](#display--interface)
 - [Code Structure](#code-structure)
 - [Sample Gameplay](#sample-gameplay)
-- [Quitting the Game](#quitting-the-game)
-- [Future Improvements](#future-improvements)
+- [Quitting/Exiting](#quittingexiting)
+- [Planned Improvements](#planned-improvements)
 - [License](#license)
 
 ---
 
 ## Features
 
-- **Complete chess rules** — All standard moves, captures, and special moves enforced
-- **Castling** — Both king-side (`O-O`) and queen-side (`O-O-O`) with full validation
-- **En Passant** — Tracked per turn and executed correctly
-- **Pawn Promotion** — Choose from Queen, Rook, Bishop, or Knight on reaching the last rank
-- **Check Detection** — Warns the player when their king is in check
-- **Checkmate Detection** — Ends the game with a winner announcement
-- **Stalemate Detection** — Ends the game as a draw when no legal moves exist
-- **Illegal Move Prevention** — Cannot make a move that leaves your own king in check
-- **Side-by-Side Piece Status** — White and Black pieces displayed in parallel columns
-- **Side-by-Side Move History** — Full numbered move log printed after every turn and at game end
-- **Clean ASCII Board** — No emojis, no Unicode — works in any terminal
+- **Full Chess Rules**: All movements, captures, and special moves (castling, en passant, pawn promotions) implemented.
+- **Robust Move Validation**: Illegal moves are prevented, including those exposing your king to check.
+- **Real Terminal Experience**: Clean ASCII board and interface—no emojis or Unicode required.
+- **Move History & Status**: Side-by-side display of piece status and move logs.
+- **Game End Detection**: Check, checkmate, and stalemate recognized and announced.
+- **Simple Command Line UX**: Easy 1-indexed number input system.
+- **Portable Code**: Pure C++11 standard, works with all major compilers and operating systems.
 
 ---
 
@@ -48,37 +40,31 @@ A fully featured two-player chess game built entirely in C++ for the terminal.
 
 ### Prerequisites
 
-- A C++ compiler supporting **C++11** or later
-  - `g++` (GCC)
-  - `clang++`
-  - MSVC (Visual Studio)
+- A C++ compiler supporting **C++11** or later:
+    - GCC (`g++`)
+    - Clang (`clang++`)
+    - MSVC (Visual Studio)
 
-### Compilation
+### Building
+
+Compile with your preferred compiler:
 
 ```bash
 g++ -o chess chess.cpp -std=c++11
-```
-
-Or with clang:
-
-```bash
+# or
 clang++ -o chess chess.cpp -std=c++11
 ```
-
-On Windows with MSVC:
-
+Windows (MSVC):
 ```bash
 cl /EHsc /std:c++11 chess.cpp
 ```
 
-### Running the Game
+### Running
 
 ```bash
 ./chess
 ```
-
-On Windows:
-
+Windows:
 ```bash
 chess.exe
 ```
@@ -89,23 +75,20 @@ chess.exe
 
 ### Input Format
 
-Moves are entered as **four space-separated numbers** (1-indexed):
+Moves are entered as **four space-separated numbers** (all 1-indexed):
 
 ```
 fromRow fromCol toRow toCol
 ```
+Examples:
+- `2 4 4 4` moves piece at 2,4 to 4,4 (white pawn e2 to e4)
+- `1 7 3 6` moves white knight from g1 to f3
 
-The game internally converts these to 0-indexed coordinates. You always interact using **1-indexed** values.
+Type `quit` or `exit` at any time to end the game and display the move history.
 
-| Input | Meaning |
-|---|---|
-| `2 4 4 4` | Move piece at row 2, col 4 to row 4, col 4 |
-| `1 7 3 6` | Move piece at row 1, col 7 to row 3, col 6 |
-| `quit` | Exit the game and print move history |
+### Board Layout & Example Moves
 
-### Board Layout
-
-The board is displayed with **rows 1-8** (top to bottom) and **columns 1-8** (left to right):
+The 8x8 board uses this (partial) ASCII format:
 
 ```
      1.     2.     3.     4.     5.     6.     7.     8.
@@ -113,253 +96,98 @@ The board is displayed with **rows 1-8** (top to bottom) and **columns 1-8** (le
   |      |      |      |      |      |      |      |      |
 1.| wR   | wN   | wB   | wQ   | wK   | wB   | wN   | wR   |
   |______|______|______|______|______|______|______|______|
-   ______ ______ ______ ______ ______ ______ ______ ______
-  |      |      |      |      |      |      |      |      |
-2.| wP   | wP   | wP   | wP   | wP   | wP   | wP   | wP   |
-  |______|______|______|______|______|______|______|______|
 ```
-
-- `w` = White piece
-- `b` = Black piece
-- `P` = Pawn, `R` = Rook, `N` = Knight, `B` = Bishop, `Q` = Queen, `K` = King
-
-### Starting Position
-
-| Row | Contents |
-|---|---|
-| **1** | White: Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook |
-| **2** | White: 8 Pawns |
-| **3-6** | Empty |
-| **7** | Black: 8 Pawns |
-| **8** | Black: Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook |
-
-### Example Moves
-
-```
-White's turn. Enter move: 2 5 4 5      (White pawn e2 -> e4)
-Black's turn. Enter move: 7 5 5 5      (Black pawn e7 -> e5)
-White's turn. Enter move: 1 7 3 6      (White knight g1 -> f3)
-Black's turn. Enter move: 8 2 6 3      (Black knight b8 -> c6)
-White's turn. Enter move: 1 6 4 3      (White bishop f1 -> c4)
-```
+Abbreviations: w=White, b=Black, P=Pawn, R=Rook, N=Knight, B=Bishop, Q=Queen, K=King.
 
 ---
 
-## Game Rules Implemented
+## Implemented Rules
 
-### Standard Piece Movement
-
-| Piece | Movement Rules |
-|---|---|
-| **Pawn** | 1 square forward, 2 squares from starting row, diagonal capture |
-| **Rook** | Any number of squares horizontally or vertically |
-| **Knight** | L-shape (2+1), can jump over pieces |
-| **Bishop** | Any number of squares diagonally |
-| **Queen** | Combination of Rook and Bishop |
-| **King** | 1 square in any direction |
-
-### Special Moves
-
-| Move | Description | Validation |
-|---|---|---|
-| **Castling (King-side)** | King moves 2 squares toward rook, rook jumps to other side | Neither piece has moved, path clear, king not in/through/into check |
-| **Castling (Queen-side)** | Same as above, opposite direction | Same conditions as king-side |
-| **En Passant** | Pawn captures opponent pawn that just moved 2 squares | Only valid on the immediately following turn |
-| **Pawn Promotion** | Pawn reaching the last rank promotes | Player chooses Queen (Q), Rook (R), Bishop (B), or Knight (N) |
-
-### Game-Ending Conditions
-
-| Condition | Result |
-|---|---|
-| **Checkmate** | Opponent's king is in check with no legal moves — current player wins |
-| **Stalemate** | Opponent's king is NOT in check but has no legal moves — draw |
-
-### Safety Checks
-
-- You **cannot** move a piece if it would leave your own king in check
-- You **cannot** castle through check, out of check, or into check
-- You **cannot** move your opponent's pieces
-- You **cannot** capture your own pieces
+- **Standard Piece Movement**
+  - Pawns: 1 or 2 squares forward, diagonal captures
+  - Rooks, Bishops, Queens: unlimited per path rules
+  - Knights: L-shape movement, can jump over pieces
+  - King: 1 square any direction
+- **Special Moves**
+  - Both sides castling (K/Q-side), fully validated
+  - En passant (tracked per turn)
+  - Pawn promotion (choice of Q/R/B/N)
+- **Endgame Detection**
+  - Checkmate, stalemate, and check
+- **Game Safety**
+  - No moving into check; illegal moves prevented
 
 ---
 
-## Display Components
+## Display & Interface
 
-### Board
-
-Printed after every move with separated row borders for clarity:
-
-```
-     1.     2.     3.     4.     5.     6.     7.     8.
-   ______ ______ ______ ______ ______ ______ ______ ______
-  |      |      |      |      |      |      |      |      |
-4.|      |      |      | wP   |      |      |      |      |
-  |______|______|______|______|______|______|______|______|
-```
-
-### Piece Status (Side by Side)
-
-White and Black pieces are displayed in parallel columns with position and moved status:
-
-```
---- White Pieces ---                  | --- Black Pieces ---
---------------------------------------+--------------------------------------
-  Rook   at (1, 1)                    |   Pawn   at (7, 1)
-  Knight at (1, 2)                    |   Pawn   at (7, 2)
-  Bishop at (1, 3)                    |   Pawn   at (7, 3)
-  Queen  at (1, 4)                    |   Queen  at (8, 4)
-  King   at (1, 5)                    |   King   at (8, 5)
-  Pawn   at (4, 4) [moved]           |   Rook   at (8, 8)
---------------------------------------+--------------------------------------
-```
-
-### Move History (Side by Side)
-
-Numbered move log with special move annotations, printed after every turn and on quit:
-
-```
-========================================================================
-                           MOVE HISTORY
-========================================================================
- No. | White                              | Black
------+------------------------------------+------------------------------------
-   1 | Pawn (2, 4) -> (4, 4)             | Pawn (7, 5) -> (5, 5)
-   2 | Knight (1, 7) -> (3, 6)           | Knight (8, 2) -> (6, 3)
-   3 | King (1, 5) -> (1, 7) [O-O]      |
-========================================================================
-```
-
-Special move tags in history:
-- `[O-O]` — King-side castling
-- `[O-O-O]` — Queen-side castling
-- `[en passant]` — En passant capture
-- `[promotion -> Queen]` — Pawn promotion (with chosen piece)
+- **Board**: Refreshed after every turn, clear row/column markers.
+- **Piece Status**: Side-by-side listing by color.
+- **Move History**: Clear, numbered log with annotations for special moves.
+- **Sample Display**
+  ```
+  --- White Pieces ---        | --- Black Pieces ---
+  Rook at (1,1)              | Pawn at (7,1)
+  ...
+  ```
+  ```
+  ========================================================================
+                                MOVE HISTORY
+  ========================================================================
+   No. | White                        | Black
+  -----+------------------------------+------------------------------
+     1 | Pawn (2,4) → (4,4)           | Pawn (7,5) → (5,5)
+  ========================================================================
+  ```
 
 ---
 
 ## Code Structure
 
-```
-chess.cpp
-│
-├── enum PieceType          — PAWN, BISHOP, KNIGHT, ROOK, QUEEN, KING, NONE
-│
-├── struct Piece            — Color, type, hasMoved flag, display label
-│
-├── struct MoveRecord       — Stores piece name, from/to coordinates, special tag
-│
-└── class Chess
-    │
-    ├── Private Members
-    │   ├── board[8][8]             — 2D vector of Piece objects
-    │   ├── whiteTurn               — Turn tracker
-    │   ├── gameOver / winner       — Game state
-    │   ├── enPassantTargetRow/Col  — En passant tracking
-    │   ├── whiteKingRow/Col        — White king position cache
-    │   ├── blackKingRow/Col        — Black king position cache
-    │   └── whiteMoves / blackMoves — Move history vectors
-    │
-    ├── Board Setup
-    │   └── initBoard()             — Places all 32 pieces in starting positions
-    │
-    ├── Display
-    │   ├── printBoard()            — ASCII board with separated row borders
-    │   ├── printPieceStatus()      — Side-by-side White/Black piece listing
-    │   └── printMoveHistory()      — Side-by-side numbered move log
-    │
-    ├── Movement Validation
-    │   ├── isValidPieceMove()      — Per-piece movement rules
-    │   ├── isPathClearStraight()   — Validates rook/queen straight paths
-    │   ├── isPathClearDiagonal()   — Validates bishop/queen diagonal paths
-    │   └── canCastle()             — Full castling validation
-    │
-    ├── Check / Mate Detection
-    │   ├── isSquareAttacked()      — Tests if a square is under attack
-    │   ├── isInCheck()             — Tests if a king is in check
-    │   ├── hasAnyLegalMove()       — Tests if a side has any legal move
-    │   └── wouldLeaveKingInCheck() — Simulates move and checks safety
-    │
-    ├── Move Execution
-    │   ├── executeMove()           — Applies the move, handles specials
-    │   └── handlePromotion()       — Prompts for promotion choice
-    │
-    ├── Input
-    │   └── parseInput()            — Parses "r1 c1 r2 c2" and converts to 0-indexed
-    │
-    └── Public
-        └── play()                  — Main game loop
-```
+- **chess.cpp**
+    - `enum PieceType` (PAWN, BISHOP, etc.)
+    - `struct Piece` (color, type, moved flag, label)
+    - `class Chess`
+      - Board state, turn tracker, all move/process logic, display helpers, input parsing
+    - See in-file comments for function and class descriptions.
 
 ---
 
 ## Sample Gameplay
 
-```
+```text
 =========================================
        CHESS - Command Line Edition
 =========================================
-Enter moves as: fromRow fromCol toRow toCol
-  (1-indexed, e.g., '2 4 4 4' moves pawn
-   from row 2 col 4 to row 4 col 4)
+Enter moves as: fromRow fromCol toRow toCol (1-indexed, e.g., '2 4 4 4')
 Type 'quit' to exit.
 =========================================
 
-Chess Board with Pieces (at start)
-
-     1.     2.     3.     4.     5.     6.     7.     8.
-   ______ ______ ______ ______ ______ ______ ______ ______
-  |      |      |      |      |      |      |      |      |
-1.| wR   | wN   | wB   | wQ   | wK   | wB   | wN   | wR   |
-  |______|______|______|______|______|______|______|______|
-   ...
-
 White's turn. Enter move: 2 5 4 5
-
-White moves Pawn   from (2, 5) to (4, 5)
-
-     1.     2.     3.     4.     5.     6.     7.     8.
-   ...
+White moves Pawn from (2, 5) to (4, 5)
 
 Black's turn. Enter move: 7 5 5 5
-
-Black moves Pawn   from (7, 5) to (5, 5)
-
-     1.     2.     3.     4.     5.     6.     7.     8.
-   ...
-
-========================================================================
-                           MOVE HISTORY
-========================================================================
- No. | White                              | Black
------+------------------------------------+------------------------------------
-   1 | Pawn (2, 5) -> (4, 5)             | Pawn (7, 5) -> (5, 5)
-========================================================================
+...
 ```
 
 ---
 
-## Quitting the Game
+## Quitting/Exiting
 
-Type `quit` or `exit` at any point during your turn. The game will:
-
-1. Print a "Game ended by player" message
-2. Display the **full move history** of all moves played so far
-3. Exit gracefully
+Type `quit` or `exit` to end the game. The final move log is automatically displayed and the program will quit gracefully.
 
 ---
 
-## Future Improvements
+## Planned Improvements
 
-- [ ] Move timer / clock for each player
-- [ ] Algebraic notation input (e.g., `e2e4`, `Nf3`)
-- [ ] Move undo / take-back support
-- [ ] Draw by repetition (threefold repetition rule)
-- [ ] Draw by fifty-move rule
-- [ ] Draw by insufficient material
-- [ ] Save / load game state to file
-- [ ] Single-player mode with AI opponent
-- [ ] Board color highlighting (ANSI terminal colors)
-- [ ] Move suggestion / hint system
+- [ ] Move timer/clock for each player
+- [ ] Support for algebraic notation (e.g., `e2e4`)
+- [ ] Move undo/take-back
+- [ ] Draw by repetition and 50-move rule
+- [ ] Save/load game state
+- [ ] Single-player AI opponent
+- [ ] Terminal board highlights (color)
+- [ ] Move hints/suggestions
 
----
 
+**Enjoy playing classical chess in your terminal, powered by modern C++!**
